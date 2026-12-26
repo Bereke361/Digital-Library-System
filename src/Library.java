@@ -1,42 +1,17 @@
-
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class Library {
-
     private String name;
-    private int totalBooks;
-    private int availableBooks;
+    private final List<LibraryItem> items;
+    private final List<LibraryUser> users;
 
-    private ArrayList<Book> books = new ArrayList<>();
-    private ArrayList<LibraryUser> users = new ArrayList<>();
-
-    public Library(String name, int totalBooks, int availableBooks) {
+    public Library(String name) {
         this.name = name;
-        this.totalBooks = totalBooks;
-        this.availableBooks = availableBooks;
-    }
-
-    public void addBook(Book book) {
-        books.add(book);
-        totalBooks++;
-
-        if (book.isAvailable()) {
-            availableBooks++;
-        }
-
-        System.out.println("Book added successfully!");
-    }
-
-    public void registerUser(LibraryUser user) {
-        users.add(user);
-        System.out.println("User registered successfully!");
-    }
-
-    public void displayInfo() {
-        System.out.println("Library: " + name);
-        System.out.println("Total Books: " + totalBooks);
-        System.out.println("Available Books: " + availableBooks);
-        System.out.println("Registered Users: " + users.size());
+        this.items = new ArrayList<>();
+        this.users = new ArrayList<>();
     }
 
     public String getName() {
@@ -47,19 +22,53 @@ public class Library {
         this.name = name;
     }
 
-    public int getTotalBooks() {
-        return totalBooks;
+    public void addItem(LibraryItem item) {
+        items.add(item);
     }
 
-    public void setTotalBooks(int totalBooks) {
-        this.totalBooks = totalBooks;
+    public void addUser(LibraryUser user) {
+        users.add(user);
     }
 
-    public int getAvailableBooks() {
-        return availableBooks;
+    public List<LibraryItem> getAllItems() {
+        return new ArrayList<>(items);
     }
 
-    public void setAvailableBooks(int availableBooks) {
-        this.availableBooks = availableBooks;
+    public List<LibraryUser> getAllUsers() {
+        return new ArrayList<>(users);
+    }
+
+    // FILTERING
+    public List<Book> getAvailableBooks() {
+        return items.stream()
+                .filter(item -> item instanceof Book)
+                .map(item -> (Book) item)
+                .filter(Book::isAvailable)
+                .collect(Collectors.toList());
+    }
+
+    // SEARCHING
+    public List<LibraryItem> searchByTitle(String keyword) {
+        String search = keyword.toLowerCase();
+
+        return items.stream()
+                .filter(item -> item.getTitle()
+                        .toLowerCase().contains(search))
+                .collect(Collectors.toList());
+    }
+
+    // SORTING
+    public List<Book> getBooksSortedByYear() {
+        return items.stream()
+                .filter(item -> item instanceof Book)
+                .map(item -> (Book) item)
+                .sorted(Comparator.comparingInt(Book::getYear))
+                .collect(Collectors.toList());
+    }
+
+    public void printAllItems() {
+        for (LibraryItem item : items) {
+            System.out.println(item.getItemType() + ": " + item);
+        }
     }
 }

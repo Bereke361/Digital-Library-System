@@ -1,34 +1,53 @@
+import java.util.Objects;
 
 public class LibraryUser {
+    private final int userId;
     private String name;
-    private int userId;
     private int borrowedBooks;
 
-    public LibraryUser(String name, int userId, int borrowedBooks) {
-        this.name = name;
+    public LibraryUser(int userId, String name, int borrowedBooks) {
         this.userId = userId;
+        this.name = name;
         this.borrowedBooks = borrowedBooks;
-    }
-
-    public void displayInfo() {
-        System.out.println("Name: " + name);
-        System.out.println("User ID: " + userId);
-        System.out.println("Borrowed Books: " + borrowedBooks);
-    }
-
-    public void borrowBook() {
-        borrowedBooks++;
-    }
-
-    public String getName() {
-        return name;
     }
 
     public int getUserId() {
         return userId;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
     public int getBorrowedBooks() {
         return borrowedBooks;
+    }
+
+    public void setBorrowedBooks(int borrowedBooks) {
+        this.borrowedBooks = borrowedBooks;
+    }
+
+    @Override
+    public String toString() {
+        return "LibraryUser {ID: " + userId
+                + ", Name: " + name
+                + ", Borrowed books: " + borrowedBooks + "}";
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof LibraryUser)) return false;
+        LibraryUser other = (LibraryUser) obj;
+        return userId == other.userId;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(userId);
     }
 }
